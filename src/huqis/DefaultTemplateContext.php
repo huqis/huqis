@@ -6,6 +6,7 @@ use huqis\block\AutoEscapeTemplateBlock;
 use huqis\block\BlockTemplateBlock;
 use huqis\block\CaptureTemplateBlock;
 use huqis\block\CycleTemplateBlock;
+use huqis\block\DelimiterTemplateBlock;
 use huqis\block\ExtendsTemplateBlock;
 use huqis\block\FilterTemplateBlock;
 use huqis\block\ForeachTemplateBlock;
@@ -49,8 +50,8 @@ class DefaultTemplateContext extends TemplateContext {
      * resource handler is provided, nor directly, nor through the parent
      */
     public function __construct(
-        TemplateResourceHandler $resourceHandler = null, 
-        ReflectionHelper $reflectionHelper = null, 
+        TemplateResourceHandler $resourceHandler = null,
+        ReflectionHelper $reflectionHelper = null,
         TemplateContext $parent = null
     ) {
         parent::__construct($resourceHandler, $reflectionHelper, $parent);
@@ -213,6 +214,10 @@ class DefaultTemplateContext extends TemplateContext {
                 return true;
             case 'cycle':
                 $this->setBlock('cycle', new CycleTemplateBlock());
+
+                return true;
+            case 'delimiter':
+                $this->setBlock('delimiter', new DelimiterTemplateBlock());
 
                 return true;
             case 'extends':

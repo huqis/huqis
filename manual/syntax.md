@@ -69,6 +69,7 @@ The following blocks are available out of the box:
 - [capture](blocks/capture.md)
 - [continue](blocks/continue.md)
 - [cycle](blocks/cycle.md)
+- [delimiter](blocks/delimiter.md)
 - [extends](blocks/extends.md)
 - [filter](blocks/filter.md)
 - [foreach](blocks/foreach.md)
