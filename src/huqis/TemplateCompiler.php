@@ -435,22 +435,32 @@ class TemplateCompiler {
             $nameLength = mb_strlen($name);
             $recursive = 0;
 
+            $isSyntax = false;
+
             for ($i = $tokenIndex + 2; $i < $numTokens; $i++) {
                 $token = $tokens[$i];
                 $tokenLength = mb_strlen($token);
 
-                if (mb_substr($token, 0, $nameLength) === $name) {
-                    // opening block
-                    $recursive++;
-                } elseif ($tokenLength === $nameLength + 1 && $token === '/' . $name) {
-                    // closing block
-                    if ($recursive) {
-                        $recursive--;
-                    } else {
-                        $body = mb_substr($body, 0, -1);
-                        $endTokenIndex = $i + 1;
+                if ($token === SyntaxSymbol::SYNTAX_OPEN) {
+                    $isSyntax = true;
+                } elseif ($token === SyntaxSymbol::SYNTAX_CLOSE) {
+                    $isSyntax = false;
+                }
 
-                        break;
+                if ($isSyntax) {
+                    if (mb_substr($token, 0, $nameLength) === $name) {
+                        // opening block
+                        $recursive++;
+                    } elseif ($tokenLength === $nameLength + 1 && $token === '/' . $name) {
+                        // closing block
+                        if ($recursive) {
+                            $recursive--;
+                        } else {
+                            $body = mb_substr($body, 0, -1);
+                            $endTokenIndex = $i + 1;
+
+                            break;
+                        }
                     }
                 }
 
