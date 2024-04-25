@@ -17,13 +17,11 @@ abstract class AbstractTemplateExecutor implements TemplateExecutor {
 
     /**
      * Executes the provided compiled code
-     * @param \huqis\TemplateContext $context Runtime context of the
-     * template
+     * @param huqis\TemplateContext $context Runtime context of the template
      * @param string $code Compiled template code
      * @param string $runtimeId Id of the compiled template function
-     * @return string Rendered template
      */
-    public function execute(TemplateContext $context, $code, $runtimeId) {
+    public function execute(TemplateContext $context, string $code, string $runtimeId): void {
         if (!isset($this->loadedCode[$runtimeId])) {
             $this->loadCode($code, $runtimeId);
 
@@ -37,17 +35,15 @@ abstract class AbstractTemplateExecutor implements TemplateExecutor {
      * Loads the compiled code of the template
      * @param string $code Compiled template code
      * @param string $runtimeId Id of the compiled template function
-     * @return null
      */
-    abstract protected function loadCode($code, $runtimeId);
+    abstract protected function loadCode(string $code, string $runtimeId): void;
 
     /**
      * Executes the function of the compiled code
      * @param TemplateContext $context Runtime context of the template
      * @param string $runtimeId Id of the compiled template function
-     * @return null
      */
-    protected function executeTemplateFunction(TemplateContext $context, $runtimeId) {
+    protected function executeTemplateFunction(TemplateContext $context, string $runtimeId): void {
         $template = 'huqisTemplate' . $runtimeId;
 
         $template = new $template();

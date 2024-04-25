@@ -17,13 +17,11 @@ class IncludeTemplateExecutor extends AbstractTemplateExecutor {
 
     /**
      * Executes the provided compiled code
-     * @param \huqis\TemplateContext $context Runtime context of the
-     * template
+     * @param huqis\TemplateContext $context Runtime context of the template
      * @param string $code Compiled template code
      * @param string $runtimeId Id of the compiled template function
-     * @return string Rendered template
      */
-    public function execute(TemplateContext $context, $code, $runtimeId) {
+    public function execute(TemplateContext $context, string $code, string $runtimeId): void {
         $this->files[] = null;
 
         parent::execute($context, $code, $runtimeId);
@@ -38,9 +36,8 @@ class IncludeTemplateExecutor extends AbstractTemplateExecutor {
      * Loads the compiled code of the template
      * @param string $code Compiled template code
      * @param string $runtimeId Id of the compiled template function
-     * @return null
      */
-    protected function loadCode($code, $runtimeId) {
+    protected function loadCode(string $code, string $runtimeId): void {
         $file = tempnam(sys_get_temp_dir(), 'huqis-' . $runtimeId . '-');
 
         file_put_contents($file, '<?php ' . $code);

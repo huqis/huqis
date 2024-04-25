@@ -13,9 +13,8 @@ class EvalTemplateExecutor extends AbstractTemplateExecutor {
      * Loads the compiled code of the template
      * @param string $code Compiled template code
      * @param string $runtimeId Id of the compiled template function
-     * @return null
      */
-    protected function loadCode($code, $runtimeId) {
+    protected function loadCode(string $code, string $runtimeId): void {
         $result = eval($code);
         if ($result !== false) {
             return;
