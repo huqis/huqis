@@ -10,6 +10,8 @@ use huqis\tokenizer\Tokenizer;
  */
 class NestedSymbol extends AbstractSymbol {
 
+    protected $isStrict;
+
     /**
      * Tokenizer to tokenize the value between the open and close symbol
      * @var \huqis\tokenizer\Tokenizer
