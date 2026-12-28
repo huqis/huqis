@@ -13,6 +13,8 @@ use huqis\TemplateCompiler;
  */
 class AssignExpressionOperator implements ExpressionOperator {
 
+    protected $tokenizer;
+
     /**
      * Constructs a new assignment operator
      * @return null
