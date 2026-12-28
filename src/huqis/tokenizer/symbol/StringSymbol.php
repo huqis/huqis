@@ -13,6 +13,8 @@ class StringSymbol extends NestedSymbol {
      */
     const SYMBOL = '"';
 
+    protected $includeSymbols;
+
     /**
      * Constructs a new nested symbol
      */
