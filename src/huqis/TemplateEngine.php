@@ -60,7 +60,7 @@ class TemplateEngine {
      * @param \huqis\cache\TemplateCache $cache Instance of the cache
      * @return null
      */
-    public function __construct(TemplateContext $context, TemplateCache $cache = null) {
+    public function __construct(TemplateContext $context, ?TemplateCache $cache = null) {
         $this->context = $context;
         $this->context->setEngine($this);
 
@@ -83,7 +83,7 @@ class TemplateEngine {
      * @param \huqis\cache\TemplateCache $cache Instance of the cache
      * @return null
      */
-    public function setCache(TemplateCache $cache = null) {
+    public function setCache(?TemplateCache $cache = null) {
         $this->cache = $cache;
     }
 
@@ -144,7 +144,7 @@ class TemplateEngine {
      * @throws \huqis\exception\TemplateException when a compile or
      * runtime error occured
      */
-    public function render($resource, array $variables = null, TemplateContext $context = null, $extends = null) {
+    public function render($resource, ?array $variables = null, ?TemplateContext $context = null, $extends = null) {
         $code = $this->compile($resource, $context, $runtimeId, $extends);
 
         if ($variables) {
@@ -179,7 +179,11 @@ class TemplateEngine {
         $trace = array_shift($trace);
 
         $lines = explode("\n", $code);
-        $line = $trace['line'] - 1;
+        if (isset($trace['line'])) {
+            $line = $trace['line'] - 1;
+        } else {
+            $line = -1;
+        }
 
         do {
             if (isset($lines[$line])) {
@@ -203,7 +207,7 @@ class TemplateEngine {
             return;
         } while ($line >= 0);
 
-        $resource = 'unknown';
+        // $resource = 'unknown';
         $lineNumber = 0;
     }
 
@@ -216,7 +220,7 @@ class TemplateEngine {
      * dynamic extends block
      * @return string Compiled template
      */
-    public function compile($resource, TemplateContext &$context = null, &$runtimeId = null, $extends = null) {
+    public function compile($resource, ?TemplateContext &$context = null, &$runtimeId = null, $extends = null) {
         // initialize context
         if (!$context) {
             $context = $this->context->createChild();

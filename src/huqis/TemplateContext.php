@@ -109,9 +109,9 @@ class TemplateContext {
      * resource handler is provided, nor directly, nor through the parent
      */
     public function __construct(
-        TemplateResourceHandler $resourceHandler = null,
-        ReflectionHelper $reflectionHelper = null,
-        TemplateContext $parent = null
+        ?TemplateResourceHandler $resourceHandler = null,
+        ?ReflectionHelper $reflectionHelper = null,
+        ?TemplateContext $parent = null
     ) {
         $this->logicalOperators = [];
         $this->expressionOperators = [];
@@ -694,7 +694,7 @@ class TemplateContext {
      * @return boolean True if the output filter is set, false if it's already
      * set under the provided or another name
      */
-    public function setOutputFilter($name, $function, array $arguments = null) {
+    public function setOutputFilter($name, $function, ?array $arguments = null) {
         if (!$arguments) {
             $arguments = [];
         }

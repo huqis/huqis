@@ -50,9 +50,9 @@ class DefaultTemplateContext extends TemplateContext {
      * resource handler is provided, nor directly, nor through the parent
      */
     public function __construct(
-        TemplateResourceHandler $resourceHandler = null,
-        ReflectionHelper $reflectionHelper = null,
-        TemplateContext $parent = null
+        ?TemplateResourceHandler $resourceHandler = null,
+        ?ReflectionHelper $reflectionHelper = null,
+        ?TemplateContext $parent = null
     ) {
         parent::__construct($resourceHandler, $reflectionHelper, $parent);
 

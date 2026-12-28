@@ -19,7 +19,7 @@ abstract class AbstractTemplateCache implements TemplateCache {
      * clone for a new cache item
      * @return null
      */
-    public function __construct(CacheItem $emptyCacheItem = null) {
+    public function __construct(?CacheItem $emptyCacheItem = null) {
         if (!$emptyCacheItem) {
             $emptyCacheItem = new TemplateCacheItem();
         }
