@@ -13,9 +13,14 @@ use huqis\tokenizer\symbol\SyntaxSymbol;
  */
 class ExpressionTokenizer extends Tokenizer {
 
+    private $nestedTokenizer;
+
+    private $tokenizers;
+
+    private $operators;
+
     /**
      * Constructs a new expression tokenizer
-     * @return null
      */
     public function __construct() {
         $this->nestedTokenizer = new Tokenizer();
@@ -25,7 +30,7 @@ class ExpressionTokenizer extends Tokenizer {
         $this->nestedTokenizer->addSymbol(new NestedSymbol(SyntaxSymbol::ARRAY_OPEN, SyntaxSymbol::ARRAY_CLOSE, null, true));
 
         $this->tokenizers = [];
-        $this->operators = array();
+        $this->operators = [];
 
         parent::setWillTrimTokens(false);
     }

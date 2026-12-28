@@ -11,6 +11,10 @@ use huqis\tokenizer\symbol\SyntaxSymbol;
  */
 class ConditionTokenizer extends Tokenizer {
 
+    private $operatorTokenizer;
+
+    private $nestedTokenizer;
+
     /**
      * Constructs a new condition tokenizer
      * @return null
