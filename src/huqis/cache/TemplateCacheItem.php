@@ -27,6 +27,8 @@ class TemplateCacheItem {
      */
     protected $meta;
 
+    private $isValueUnset;
+
     /**
      * Constructs a new cached item
      * @return null
