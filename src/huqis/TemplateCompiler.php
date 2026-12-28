@@ -1247,7 +1247,7 @@ class TemplateCompiler {
      */
     public function compileScalarValue($value, $returnValue = false) {
         if (is_numeric($value)) {
-            return (double) $value;
+            return (float) $value;
         }
 
         if ($value === 'null' || $value === 'true' || $value === 'false') {
