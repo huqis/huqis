@@ -60,6 +60,20 @@ class TemplateCompiler {
      */
     private $lineNumber;
 
+    private $syntaxTokenizer;
+
+    private $valueTokenizer;
+
+    private $variableTokenizer;
+
+    private $arrayTokenizer;
+
+    private $functionTokenizer;
+
+    private $expressionTokenizer;
+
+    private $conditionTokenizer;
+
     /**
      * Constructs a new template compiler
      * @param TemplateContext $context Initial context for a template
